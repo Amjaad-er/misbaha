@@ -1,0 +1,25 @@
+// Inlines the built app into one HTML file for a preview link (no service worker / manifest).
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+const a = readdirSync('dist/assets');
+const js = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.js')), 'utf8').replace(/<\/script/gi, '<\/script');
+const css = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.css')), 'utf8');
+const icon = 'data:image/svg+xml;base64,' + readFileSync('public/icon.svg').toString('base64');
+const html = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>مسبحة</title>
+<meta name="claude:search" content="مسبحة إلكترونية وأذكار بالعربي: عداد تسبيح كبير تضغط عليه أو يعد تلقائياً، مع دورات وإحصائيات وأذكار الصباح والمساء وبعد الصلاة والنوم. تصميم هادي بلون أخضر وكريمي." />
+<meta name="theme-color" content="#2f6f5e" />
+<link rel="icon" href="${icon}" />
+<style>${css}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">${js}</script>
+</body>
+</html>`;
+mkdirSync('preview', { recursive: true });
+writeFileSync('preview/index.html', html);
+console.log('preview/index.html', html.length, 'bytes');

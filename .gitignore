@@ -3,3 +3,4 @@ dist
 *.keystore
 keystore.properties
 .superpowers/
+preview/
