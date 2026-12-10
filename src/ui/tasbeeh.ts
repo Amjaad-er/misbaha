@@ -6,6 +6,8 @@ import { allDhikr, openDhikrPicker } from './dhikrPicker';
 import { fmt, h } from './dom';
 import { vibrate } from './haptics';
 import { openSheet } from './sheet';
+import { renderAutoControls } from './autoControls';
+import { MODE_LABEL, openModePicker } from './modePicker';
 
 const RING_R = 46;
 const RING_C = 2 * Math.PI * RING_R;
@@ -14,8 +16,6 @@ const RING_C = 2 * Math.PI * RING_R;
 export interface TasbeehHooks {
   /** Return true when the tap was handled elsewhere (e.g. by a native session). */
   onTap?: () => boolean;
-  /** Extra controls rendered under the counter. */
-  controls?: (store: AppStore) => HTMLElement;
 }
 
 export function manualTap(store: AppStore): void {
@@ -27,6 +27,11 @@ export function manualTap(store: AppStore): void {
   });
 }
 
+/** Changing the target or resetting the dhikr that auto-count runs on ends that session. */
+function dropAuto(s: AppState): AppState {
+  return s.autoSession?.dhikrId === s.activeDhikr ? { ...s, autoSession: null } : s;
+}
+
 function targetLabel(t: number | null) {
   return t === null ? 'بدون هدف' : `الهدف ${fmt(t)}`;
 }
@@ -34,7 +39,7 @@ function targetLabel(t: number | null) {
 function openTargetPicker(store: AppStore) {
   let close = () => {};
   const apply = (t: number | null) => {
-    store.update((s) => ({ ...s, counters: { ...s.counters, [s.activeDhikr]: setTarget(counterFor(s, s.activeDhikr), t) } }));
+    store.update((s) => ({ ...dropAuto(s), counters: { ...s.counters, [s.activeDhikr]: setTarget(counterFor(s, s.activeDhikr), t) } }));
     close();
   };
   const current = counterFor(store.get(), store.get().activeDhikr).target;
@@ -91,6 +96,8 @@ export function renderTasbeeh(root: HTMLElement, store: AppStore, hooks: Tasbeeh
         void tapArea.offsetWidth;
         tapArea.classList.add('pulse');
         if (hooks.onTap?.()) return;
+        const st = store.get();
+        if (st.autoSession?.dhikrId === st.activeDhikr) return; // auto-count owns this counter
         manualTap(store);
       },
     },
@@ -106,16 +113,26 @@ export function renderTasbeeh(root: HTMLElement, store: AppStore, hooks: Tasbeeh
       'data-testid': 'reset-button',
       onclick: () => {
         if (!window.confirm('تصفير العداد لهذا الذكر؟')) return;
-        store.update((s) => ({ ...s, counters: { ...s.counters, [s.activeDhikr]: reset(counterFor(s, s.activeDhikr).target) } }));
+        store.update((s) => ({ ...dropAuto(s), counters: { ...s.counters, [s.activeDhikr]: reset(counterFor(s, s.activeDhikr).target) } }));
       },
     },
     'تصفير',
   );
 
+  const modeBtn = h('button', { class: 'chip', 'data-testid': 'mode-button', onclick: () => openModePicker(store) });
   const controlsSlot = h('div', { class: 'controls-slot' });
-  if (hooks.controls) controlsSlot.append(hooks.controls(store));
+  let controlsMode: string | null = null;
+  let controlsCleanup: (() => void) | null = null;
+  const mountControls = (mode: string) => {
+    if (mode === controlsMode) return;
+    controlsCleanup?.();
+    controlsCleanup = null;
+    controlsSlot.replaceChildren();
+    controlsMode = mode;
+    if (mode === 'auto') controlsCleanup = renderAutoControls(controlsSlot, store);
+  };
 
-  root.replaceChildren(h('section', { class: 'screen tasbeeh' }, dhikrBtn, tapArea, h('div', { class: 'chip-row center' }, targetBtn, resetBtn), controlsSlot));
+  root.replaceChildren(h('section', { class: 'screen tasbeeh' }, dhikrBtn, tapArea, h('div', { class: 'chip-row center' }, targetBtn, modeBtn, resetBtn), controlsSlot));
 
   const paint = (s: AppState) => {
     const d = allDhikr(s.customDhikr).find((x) => x.id === s.activeDhikr);
@@ -127,7 +144,15 @@ export function renderTasbeeh(root: HTMLElement, store: AppStore, hooks: Tasbeeh
     targetBtn.textContent = targetLabel(c.target);
     const frac = c.target ? c.count / c.target : (c.count % 33) / 33;
     ringFg.setAttribute('stroke-dashoffset', String(RING_C * (1 - frac)));
+    modeBtn.textContent = MODE_LABEL[s.settings.mode];
+    tapArea.classList.toggle('auto-running', s.autoSession?.dhikrId === s.activeDhikr);
+    mountControls(s.settings.mode);
   };
   paint(store.get());
-  return store.subscribe(paint);
+  const unsub = store.subscribe(paint);
+  if (!store.get().settings.modeChosen) openModePicker(store);
+  return () => {
+    unsub();
+    controlsCleanup?.();
+  };
 }
