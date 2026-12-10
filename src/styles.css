@@ -264,3 +264,22 @@ button { cursor: pointer; }
 /* About */
 .about { align-items: center; text-align: center; }
 .about-mark { font-size: 3.5em; margin-top: 24px; }
+
+/* Adhkar */
+.section-list { display: flex; flex-direction: column; gap: 10px; }
+.section-card { display: flex; align-items: center; gap: 12px; border: none; text-align: start; font-size: 1.1em; }
+.section-icon { font-size: 1.6em; }
+.section-title { flex: 1; }
+.section-head { display: flex; align-items: center; gap: 10px; }
+.hint { margin-top: -8px; }
+.zikr-list { display: flex; flex-direction: column; gap: 12px; }
+.zikr { cursor: pointer; transition: opacity 0.2s, transform 0.1s; user-select: none; }
+.zikr:active { transform: scale(0.99); }
+.zikr.done { opacity: 0.45; }
+.zikr-text { margin: 0 0 12px; font-size: 1.15em; line-height: 2; white-space: pre-line; }
+.zikr-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.zikr-count { margin-inline-start: auto; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 14px; font-weight: 700; direction: ltr; white-space: nowrap; }
+.zikr.done .zikr-count { background: var(--surface-2); color: var(--muted); }
+.zikr-note summary { color: var(--gold); cursor: pointer; font-size: 0.9em; }
+.zikr-note p { margin: 6px 0 0; font-size: 0.9em; color: var(--muted); line-height: 1.8; }
+.done-msg { text-align: center; font-size: 1.2em; color: var(--accent); }
