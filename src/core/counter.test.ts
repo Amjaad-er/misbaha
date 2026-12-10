@@ -45,8 +45,8 @@ describe('reset / setTarget', () => {
     expect(reset(33)).toEqual({ count: 0, round: 1, target: 33 });
   });
 
-  it('setTarget below the count zeroes the count and keeps the round', () => {
-    expect(setTarget({ count: 50, round: 2, target: 100 }, 33)).toEqual({ count: 0, round: 2, target: 33 });
+  it('setTarget below the count folds it into rounds (nothing lost)', () => {
+    expect(setTarget({ count: 50, round: 2, target: 100 }, 33)).toEqual({ count: 17, round: 3, target: 33 });
   });
 
   it('setTarget above the count keeps the count', () => {

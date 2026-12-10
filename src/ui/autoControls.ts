@@ -1,4 +1,5 @@
 import { AUTO_DEFAULT_TARGET, AUTO_MAX_INTERVAL_MS, AUTO_MAX_TARGET, AUTO_MIN_INTERVAL_MS, autoProgress } from '../core/autoCount';
+import { setTarget } from '../core/counter';
 import { addTaps } from '../core/stats';
 import type { AppStore } from '../storage/appStore';
 import { counterFor, type AppState } from '../storage/store';
@@ -28,7 +29,7 @@ export function startAuto(s: AppState, now: number): { state: AppState; adjusted
   const id = s.activeDhikr;
   let cur = counterFor(s, id);
   const adjustedTarget = cur.target === null || cur.target > AUTO_MAX_TARGET;
-  if (adjustedTarget) cur = { ...cur, target: AUTO_DEFAULT_TARGET, count: Math.min(cur.count, AUTO_DEFAULT_TARGET - 1) };
+  if (adjustedTarget) cur = setTarget(cur, AUTO_DEFAULT_TARGET);
   const autoSession = { dhikrId: id, startCount: cur.count, startRound: cur.round, target: cur.target as number, intervalMs: s.settings.autoIntervalMs, startedAt: now };
   return { state: { ...s, autoSession, counters: { ...s.counters, [id]: cur } }, adjustedTarget };
 }

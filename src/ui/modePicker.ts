@@ -1,6 +1,7 @@
 import { getPlatform } from '../platform/bridge';
 import type { AppStore } from '../storage/appStore';
 import type { Mode } from '../storage/store';
+import { stopAuto } from './autoControls';
 import { h } from './dom';
 import { openSheet } from './sheet';
 
@@ -26,7 +27,8 @@ export function renderModePicker(root: HTMLElement, store: AppStore, onDone: () 
           'data-mode': m,
           disabled: unavailable,
           onclick: () => {
-            store.update((s) => ({ ...s, settings: { ...s.settings, mode: m, modeChosen: true } }));
+            // Leaving auto mode ends its session, so no hidden counting continues.
+            store.update((s) => ({ ...(m !== 'auto' && s.autoSession ? stopAuto(s, Date.now()) : s), settings: { ...s.settings, mode: m, modeChosen: true } }));
             onDone();
           },
         },

@@ -15,7 +15,8 @@ export function reset(target: number | null): CounterState {
   return { count: 0, round: 1, target };
 }
 
+/** A count at or above the new target is folded into completed rounds, so nothing is lost. */
 export function setTarget(s: CounterState, target: number | null): CounterState {
-  const count = target !== null && s.count >= target ? 0 : s.count;
-  return { count, round: s.round, target };
+  if (target === null || s.count < target) return { count: s.count, round: s.round, target };
+  return { count: s.count % target, round: s.round + Math.floor(s.count / target), target };
 }

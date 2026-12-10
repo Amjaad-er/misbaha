@@ -1,4 +1,4 @@
-import { AUTO_DEFAULT_INTERVAL_MS, type AutoSession } from '../core/autoCount';
+import { AUTO_DEFAULT_INTERVAL_MS, AUTO_MAX_INTERVAL_MS, AUTO_MIN_INTERVAL_MS, type AutoSession } from '../core/autoCount';
 import { PRESET_DHIKR } from '../core/dhikrList';
 import type { Stats } from '../core/stats';
 import type { CounterState, Dhikr, DhikrId } from '../core/types';
@@ -69,7 +69,10 @@ function isDhikr(v: unknown): v is Dhikr {
 }
 
 function isAutoSession(v: unknown): v is AutoSession {
-  return isObj(v) && typeof v.dhikrId === 'string' && isNum(v.startCount) && isNum(v.startRound) && isNum(v.target) && v.target > 0 && isNum(v.intervalMs) && v.intervalMs > 0 && isNum(v.startedAt);
+  return (
+    isObj(v) && typeof v.dhikrId === 'string' && isNum(v.target) && v.target > 0 && isNum(v.startCount) && v.startCount >= 0 && v.startCount < v.target &&
+    isNum(v.startRound) && isNum(v.intervalMs) && v.intervalMs >= AUTO_MIN_INTERVAL_MS && v.intervalMs <= AUTO_MAX_INTERVAL_MS && isNum(v.startedAt)
+  );
 }
 
 function mergeSettings(def: Settings, raw: unknown): Settings {
@@ -78,7 +81,7 @@ function mergeSettings(def: Settings, raw: unknown): Settings {
   if (raw.theme === 'system' || raw.theme === 'light' || raw.theme === 'dark') s.theme = raw.theme;
   if (isNum(raw.fontScale)) s.fontScale = Math.min(1.6, Math.max(0.9, raw.fontScale));
   if (typeof raw.vibrateEachTick === 'boolean') s.vibrateEachTick = raw.vibrateEachTick;
-  if (isNum(raw.autoIntervalMs)) s.autoIntervalMs = raw.autoIntervalMs;
+  if (isNum(raw.autoIntervalMs)) s.autoIntervalMs = Math.min(AUTO_MAX_INTERVAL_MS, Math.max(AUTO_MIN_INTERVAL_MS, raw.autoIntervalMs));
   if (typeof raw.modeChosen === 'boolean') s.modeChosen = raw.modeChosen;
   if (raw.mode === 'auto' || raw.mode === 'bubble' || raw.mode === 'manual') s.mode = raw.mode;
   return s;
