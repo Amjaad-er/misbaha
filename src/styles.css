@@ -283,3 +283,4 @@ button { cursor: pointer; }
 .zikr-note summary { color: var(--gold); cursor: pointer; font-size: 0.9em; }
 .zikr-note p { margin: 6px 0 0; font-size: 0.9em; color: var(--muted); line-height: 1.8; }
 .done-msg { text-align: center; font-size: 1.2em; color: var(--accent); }
+.auto-buttons.gap { gap: 10px; }

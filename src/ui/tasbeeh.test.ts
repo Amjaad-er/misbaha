@@ -58,6 +58,18 @@ describe('tasbeeh screen', () => {
     expect(JSON.parse(localStorage.getItem('misbaha.v1')!).counters.subhanallah.count).toBe(2);
   });
 
+  it('reset asks in-app and only resets after confirming', () => {
+    const store = createAppStore(defaultState());
+    renderTasbeeh(root, store);
+    tap(5);
+    root.querySelector<HTMLElement>('[data-testid="reset-button"]')!.click();
+    document.querySelector<HTMLElement>('[data-testid="reset-cancel"]')!.click();
+    expect(shown()).toBe('5');
+    root.querySelector<HTMLElement>('[data-testid="reset-button"]')!.click();
+    document.querySelector<HTMLElement>('[data-testid="reset-confirm"]')!.click();
+    expect(shown()).toBe('0');
+  });
+
   it('adds a custom dhikr and selects it', () => {
     const store = createAppStore(defaultState());
     renderTasbeeh(root, store);

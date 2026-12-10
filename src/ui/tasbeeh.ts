@@ -112,8 +112,20 @@ export function renderTasbeeh(root: HTMLElement, store: AppStore, hooks: Tasbeeh
       class: 'chip ghost',
       'data-testid': 'reset-button',
       onclick: () => {
-        if (!window.confirm('تصفير العداد لهذا الذكر؟')) return;
-        store.update((s) => ({ ...dropAuto(s), counters: { ...s.counters, [s.activeDhikr]: reset(counterFor(s, s.activeDhikr).target) } }));
+        let close = () => {};
+        const doReset = () => {
+          store.update((s) => ({ ...dropAuto(s), counters: { ...s.counters, [s.activeDhikr]: reset(counterFor(s, s.activeDhikr).target) } }));
+          close();
+        };
+        close = openSheet(
+          'تصفير العداد لهذا الذكر؟',
+          h(
+            'div',
+            { class: 'auto-buttons gap' },
+            h('button', { class: 'btn big', 'data-testid': 'reset-confirm', onclick: doReset }, 'نعم، صفّر'),
+            h('button', { class: 'btn big secondary', 'data-testid': 'reset-cancel', onclick: () => close() }, 'إلغاء'),
+          ),
+        );
       },
     },
     'تصفير',
