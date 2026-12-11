@@ -9,6 +9,7 @@ import { mountApp } from './ui/app';
 import { renderSettings } from './ui/settingsView';
 import { renderStats } from './ui/statsView';
 import { renderTasbeeh } from './ui/tasbeeh';
+import { registerServiceWorker } from './registerSW';
 
 const store = createAppStore(load());
 
@@ -19,3 +20,5 @@ mountApp(document.getElementById('app')!, store, {
   '/settings': renderSettings,
   '/about': renderAbout,
 });
+
+registerServiceWorker('../');

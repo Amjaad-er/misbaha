@@ -1,45 +1,32 @@
 <!DOCTYPE html>
-<!-- Source of public/og-image.png (link preview). Render with: node scripts/og-image.mjs -->
+<!-- Source of public/og-image.png (1200x630 link preview), in the landing page's style. Render with: node scripts/og-image.mjs -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@500&display=block" rel="stylesheet">
 <style>
-@font-face { font-family: Tajawal; font-weight: 400; src: url(../node_modules/@fontsource/tajawal/files/tajawal-arabic-400-normal.woff2) format('woff2'); }
-@font-face { font-family: Tajawal; font-weight: 400; src: url(../node_modules/@fontsource/tajawal/files/tajawal-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
-@font-face { font-family: Tajawal; font-weight: 800; src: url(../node_modules/@fontsource/tajawal/files/tajawal-arabic-800-normal.woff2) format('woff2'); }
-@font-face { font-family: Tajawal; font-weight: 700; src: url(../node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2) format('woff2'); }
-@font-face { font-family: Tajawal; font-weight: 700; src: url(../node_modules/@fontsource/tajawal/files/tajawal-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-body { background: #f7efea; font-family: Tajawal, sans-serif; color: #3a2a2a; display: flex; align-items: center; gap: 56px; padding: 0 80px; box-sizing: border-box; }
-.icon { flex: none; width: 340px; height: 340px; border-radius: 76px; background: #8e3b46; display: flex; align-items: center; justify-content: center; order: 2; }
-.text { flex: 1; order: 1; }
-h1 { font-size: 120px; font-weight: 800; line-height: 1.1; margin: 0 0 14px; color: #8e3b46; }
-.sub { font-size: 38px; font-weight: 700; margin: 0 0 30px; line-height: 1.35; } .sub b { color: #b07a4c; }
-.chips { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
-.chips span { background: #fffaf7; border: 2px solid #ead9d1; border-radius: 999px; padding: 10px 22px; font-size: 25px; }
-.url { font-size: 30px; color: #8a7470; direction: ltr; text-align: right; font-weight: 700; }
+body { position: relative; background: #4a1820; color: #f7f1ea; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+.pattern { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame { position: absolute; inset: 28px; border: 1.5px solid rgba(201, 163, 90, 0.55); border-radius: 28px; }
+.content { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.mark { margin-bottom: 18px; }
+h1 { margin: 0; font-family: Amiri, serif; font-weight: 700; font-size: 150px; line-height: 1.15; }
+.verse { margin: 8px 0 0; color: #c9a35a; font-family: 'Amiri Quran', Amiri, serif; font-size: 50px; line-height: 1.9; }
+.sub { margin: 14px 0 0; font-size: 28px; color: #e9dcd0; }
+.sub b { color: #c9a35a; font-weight: 500; }
 </style>
 </head>
 <body>
-  <div class="icon">
-    <svg width="270" height="270" viewBox="0 0 512 512">
-      <g fill="#f7efea">
-        <circle cx="256" cy="116" r="30"/><circle cx="355" cy="157" r="30"/><circle cx="396" cy="256" r="30"/>
-        <circle cx="355" cy="355" r="30"/><circle cx="157" cy="355" r="30"/><circle cx="116" cy="256" r="30"/><circle cx="157" cy="157" r="30"/>
-      </g>
-      <circle cx="256" cy="396" r="38" fill="#d9b26a"/>
-      <path d="M256 434 L256 470" stroke="#d9b26a" stroke-width="16" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <div class="text">
+  <svg class="pattern" aria-hidden="true"><defs><pattern id="geo" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c9a35a" stroke-width="1" opacity="0.22"><rect x="28" y="28" width="40" height="40"/><rect x="28" y="28" width="40" height="40" transform="rotate(45 48 48)"/><circle cx="48" cy="48" r="10"/><path d="M0 0L20 20M96 0L76 20M0 96L20 76M96 96L76 76M48 0V8M48 96V88M0 48H8M96 48H88"/></g></pattern>
+  <radialGradient id="fade" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#4a1820" stop-opacity="0.92"/><stop offset="70%" stop-color="#4a1820" stop-opacity="0.35"/><stop offset="100%" stop-color="#4a1820" stop-opacity="0"/></radialGradient></defs>
+  <rect width="100%" height="100%" fill="url(#geo)"/><rect width="100%" height="100%" fill="url(#fade)"/></svg>
+  <div class="frame"></div>
+  <div class="content">
+    <svg class="mark" width="64" height="64" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="14" stroke="#c9a35a" stroke-width="1.5"/><circle cx="18" cy="4" r="3" fill="#c9a35a"/><circle cx="32" cy="18" r="3" fill="#c9a35a"/><circle cx="18" cy="32" r="3" fill="#c9a35a"/><circle cx="4" cy="18" r="3" fill="#c9a35a"/></svg>
     <h1>مسبحة</h1>
-    <p class="sub">مسبحة إلكترونية وأذكار<br><b>مجانية وبدون إعلانات</b></p>
-    <div class="chips">
-      <span>يعدّ لحاله وأنت تتصفح</span>
-      <span>أذكار الصباح والمساء</span>
-      <span>تشتغل بدون إنترنت</span>
-    </div>
-    <div class="url">amjaad-er.github.io/misbaha</div>
+    <p class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+    <p class="sub">مسبحة رقمية وأذكار · <b>مجانية وتشتغل بدون إنترنت</b></p>
   </div>
 </body>
 </html>

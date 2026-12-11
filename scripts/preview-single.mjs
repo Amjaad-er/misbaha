@@ -1,9 +1,11 @@
 // Inlines the built app into one HTML file for a preview link (no service worker / manifest).
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
-const a = readdirSync('dist/assets');
-const js = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.js')), 'utf8').replace(/<\/script/gi, '<\/script');
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// The app lives in dist/app/ (dist/index.html is the landing page); read its own JS/CSS.
+const appHtml = readFileSync('dist/app/index.html', 'utf8');
+const asset = (re) => 'dist/assets/' + appHtml.match(re)[1];
+const js = readFileSync(asset(/src="\.\.\/assets\/(app-[^"]+\.js)"/), 'utf8').replace(/<\/script/gi, '<\/script');
 // Fonts are inlined as data URIs so the single file still shows Tajawal.
-const css = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.css')), 'utf8').replace(/url\(\.\/([^)]+\.woff2)\)/g, (_, n) => 'url(data:font/woff2;base64,' + readFileSync('dist/assets/' + n).toString('base64') + ')');
+const css = readFileSync(asset(/href="\.\.\/assets\/(app-[^"]+\.css)"/), 'utf8').replace(/url\(\.\/([^)]+\.woff2)\)/g, (_, n) => 'url(data:font/woff2;base64,' + readFileSync('dist/assets/' + n).toString('base64') + ')');
 const icon = 'data:image/svg+xml;base64,' + readFileSync('public/icon.svg').toString('base64');
 const html = `<!doctype html>
 <html lang="ar" dir="rtl">

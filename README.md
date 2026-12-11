@@ -21,7 +21,15 @@
 5. من تبويب **Actions** شغّل «Deploy to GitHub Pages» (زر Run workflow).
 6. يصير الرابط: `https://<اسم-حسابك>.github.io/misbaha/`.
 
-بعد ما توافق على الأذكار، تقدر تخلي النشر يصير تلقائياً مع كل رفع: أضف `push: { branches: [main] }` تحت `on:` في `.github/workflows/pages.yml`.
+النشر يصير تلقائياً مع كل رفع على فرع `main`.
+
+## بنية الموقع
+- `index.html`: صفحة الهبوط (`https://amjaad-er.github.io/misbaha/`)، وكودها في `src/landing/`.
+- `app/index.html`: المسبحة نفسها (`.../misbaha/app/`)، وكودها في `src/`.
+- `public/manifest.webmanifest`: ملف التثبيت. `start_url` يفتح `app/`، و`id` ثابت عشان اللي ثبّتوها قبل يظلون على نفس التطبيق.
+- عامل خدمة واحد (`sw.js`) في جذر الموقع يحفظ الصفحتين للعمل بدون إنترنت.
+- اللي يفتحها من الشاشة الرئيسية ينتقل مباشرة لـ `app/` (سكربت صغير في رأس `index.html`).
+- صورة المعاينة `public/og-image.png` تنبني من `scripts/og-image.html` بالأمر `node scripts/og-image.mjs`.
 
 ## للمطوّرين
 ```

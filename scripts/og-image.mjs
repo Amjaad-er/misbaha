@@ -9,7 +9,7 @@ if (!edge) throw new Error('Microsoft Edge not found');
 const out = resolve('public/og-image.png');
 execFileSync(edge, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-  '--window-size=1200,630', '--virtual-time-budget=3000', `--screenshot=${out}`,
+  '--window-size=1200,630', '--virtual-time-budget=8000', `--screenshot=${out}`,
   pathToFileURL(resolve('scripts/og-image.html')).href,
 ], { stdio: 'inherit' });
 console.log(out, statSync(out).size, 'bytes');

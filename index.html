@@ -1,32 +1,174 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>مسبحة</title>
-    <meta name="theme-color" content="#8e3b46" />
-    <meta name="description" content="مسبحة إلكترونية وأذكار مجانية وبدون إعلانات: تعدّ لحالها وأنت تتصفح، وفيها أذكار الصباح والمساء، وتشتغل بدون إنترنت." />
-    <!-- Link preview (WhatsApp, X, Telegram). Image must be an absolute URL; source: scripts/og-image.html -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ar_AR" />
-    <meta property="og:site_name" content="مسبحة" />
-    <meta property="og:title" content="مسبحة — مسبحة إلكترونية وأذكار مجانية" />
-    <meta property="og:description" content="تعدّ لحالها وأنت تتصفح، أذكار الصباح والمساء، تشتغل بدون إنترنت. بدون إعلانات وبدون تسجيل." />
-    <meta property="og:url" content="https://amjaad-er.github.io/misbaha/" />
-    <meta property="og:image" content="https://amjaad-er.github.io/misbaha/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="شعار مسبحة: حبات مسبحة على خلفية عنّابية" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://amjaad-er.github.io/misbaha/og-image.png" />
-    <link rel="icon" href="favicon.ico" sizes="48x48" />
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon-180x180.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="مسبحة" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مسبحة — سبّح واذكر الله في أي وقت</title>
+<!-- Opened from the home screen (installed app): go straight to the misbaha, skip this page. -->
+<script>if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) location.replace('./app/');</script>
+<meta name="theme-color" content="#4a1820">
+<meta name="description" content="مسبحة رقمية وأذكار في مكان واحد. مجانية، وتشتغل بدون إنترنت، وبدون ما تحمّل أي تطبيق.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مسبحة">
+<meta property="og:title" content="مسبحة — سبّح واذكر الله في أي وقت">
+<meta property="og:description" content="مسبحة رقمية وأذكار في مكان واحد. مجانية، وتشتغل بدون إنترنت، وبدون ما تحمّل أي تطبيق.">
+<meta property="og:url" content="https://amjaad-er.github.io/misbaha/">
+<meta property="og:image" content="https://amjaad-er.github.io/misbaha/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مسبحة: ﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مسبحة — سبّح واذكر الله في أي وقت">
+<meta name="twitter:description" content="مسبحة رقمية وأذكار في مكان واحد. مجانية، وتشتغل بدون إنترنت.">
+<meta name="twitter:image" content="https://amjaad-er.github.io/misbaha/og-image.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسبحة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="/src/landing/main.ts"></script>
+</head>
+<body>
+<div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #2b1a1d; background: #f7f1ea; min-height: 100vh">
+
+<header style="position: relative; overflow: hidden; background: #4a1820; color: #f7f1ea; padding: 24px 24px 96px">
+<svg class="drift" aria-hidden="true" style="position: absolute; top: -96px; left: -96px; width: calc(100% + 192px); height: calc(100% + 192px); pointer-events: none"><defs><pattern id="geo" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c9a35a" stroke-width="1" opacity="0.22"><rect x="28" y="28" width="40" height="40"/><rect x="28" y="28" width="40" height="40" transform="rotate(45 48 48)"/><circle cx="48" cy="48" r="10"/><path d="M0 0L20 20M96 0L76 20M0 96L20 76M96 96L76 76M48 0V8M48 96V88M0 48H8M96 48H88"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#geo)"/></svg>
+<div style="position: relative; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px">
+<nav class="rise" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="14" stroke="#c9a35a" stroke-width="1.5"/><circle cx="18" cy="4" r="3" fill="#c9a35a"/><circle cx="32" cy="18" r="3" fill="#c9a35a"/><circle cx="18" cy="32" r="3" fill="#c9a35a"/><circle cx="4" cy="18" r="3" fill="#c9a35a"/></svg>
+<span style="font-family: Amiri, serif; font-size: 28px; font-weight: 700">مسبحة</span>
+</div>
+<a class="btn" href="./app/" style="color: #4a1820; background: #c9a35a; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px">افتح المسبحة</a>
+</nav>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<p class="rise d1" style="margin: 0; color: #c9a35a; font-family: 'Amiri Quran', Amiri, serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.9">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+<h1 class="rise d2" style="margin: 12px 0 0; font-family: Amiri, serif; font-size: clamp(36px, 5.5vw, 60px); line-height: 1.4; font-weight: 700">سبّح واذكر الله<br>في أي وقت</h1>
+<p class="rise d3" style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.8; color: #e9dcd0">مسبحة رقمية وأذكار في مكان واحد. مجانية، وتشتغل بدون إنترنت، وبدون ما تحمّل أي تطبيق.</p>
+<div class="rise d4" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a class="btn" href="#try" style="color: #4a1820; background: #c9a35a; padding: 16px 36px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 17px">ابدأ التسبيح</a>
+<a class="btn" href="#install" style="color: #f7f1ea; border: 1px solid #c9a35a; padding: 15px 32px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 17px">أضفها لجوالك</a>
+</div>
+</div>
+</div>
+</header>
+
+<section id="try" class="rise d4" style="padding: 64px 24px 0">
+<div class="try-card" style="max-width: 960px; margin: 0 auto; background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 28px; padding: 48px 32px; box-shadow: 0 24px 60px rgba(74,24,32,0.12); display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1 1 320px; min-width: 0">
+<p style="margin: 0; color: #8e3b46; font-weight: 600; font-size: 15px">جرّبها الحين</p>
+<h2 style="margin: 0; font-family: Amiri, serif; font-size: 40px; line-height: 1.3">اضغط وسبّح، مباشرة من هنا</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #5c4a4d">اختر الذكر واضغط على الدائرة. كل ٣٣ تسبيحة تكتمل دورة.</p>
+<div id="demo-adhkar" role="group" aria-label="اختر الذكر" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 0 0 auto">
+<div class="tap-box">
+<button id="demo-tap" class="tap" type="button" aria-label="سبّح" style="position: relative; width: 260px; height: 260px; border: none; background: transparent; padding: 0">
+<svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true" style="position: absolute; inset: 0">
+<circle cx="130" cy="130" r="98" fill="#f7f1ea"/>
+<circle cx="130" cy="130" r="112" fill="none" stroke="#c9a35a" stroke-width="1.5"/>
+</svg>
+<span aria-hidden="true" style="position: absolute; left: 122px; top: 2px; width: 16px; height: 32px; border-radius: 8px; background: radial-gradient(circle at 35% 30%, #f3dfa8, #c9a35a 55%, #8a6a2c); box-shadow: 0 2px 4px rgba(74,24,32,0.3)"></span>
+<span id="demo-beads" aria-hidden="true"></span>
+<span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span id="demo-count" aria-live="polite" style="font-family: Amiri, serif; font-size: 72px; font-weight: 700; color: #4a1820; line-height: 1">0</span>
+<span id="demo-current" style="font-size: 17px; color: #5c4a4d">سبحان الله</span>
+<span style="font-size: 14px; color: #8e3b46">الدورات: <span id="demo-rounds">0</span></span>
+</span>
+</button>
+</div>
+<button id="demo-reset" type="button" style="background: transparent; border: 1px solid #d9c6b3; color: #5c4a4d; border-radius: 999px; padding: 10px 24px; font-size: 15px; min-height: 44px">تصفير العداد</button>
+</div>
+</div>
+</section>
+
+<section style="padding: 112px 24px 0">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Amiri, serif; font-size: 44px">ليش مسبحة؟</h2>
+<p style="margin: 0; font-size: 17px; color: #5c4a4d">بسيطة وهادئة، وتكون معك وين ما كنت.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+<div class="lift reveal" style="background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 20px; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8e3b46" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">مجانية بالكامل</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5c4a4d">بدون اشتراك وبدون أي رسوم.</p>
+</div>
+<div class="lift reveal" style="background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 20px; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8e3b46" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5.1A15 15 0 0 1 22 8.8"/><path d="M5 12.5a10 10 0 0 1 5.2-2.8"/><path d="M12 20h.01"/></svg>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">تشتغل بدون إنترنت</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5c4a4d">في الطيارة، في البر، أو لما ينقطع النت.</p>
+</div>
+<div class="lift reveal" style="background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 20px; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8e3b46" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">بدون تحميل تطبيق</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5c4a4d">تفتح من المتصفح، وتقدر تضيفها للشاشة الرئيسية.</p>
+</div>
+<div class="lift reveal" style="background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 20px; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8e3b46" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">أذكار جاهزة</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5c4a4d">الأذكار اللي تحتاجها في مكان واحد.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="install" style="padding: 112px 24px 0">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Amiri, serif; font-size: 44px">خلّها على جوالك مثل التطبيق</h2>
+<p style="margin: 0; font-size: 17px; color: #5c4a4d">ثلاث خطوات وتصير أيقونة على شاشتك.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="lift reveal" style="flex: 1 1 360px; min-width: 0; background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">آيفون (Safari)</h3>
+<ol style="margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.7; color: #3d2b2e">
+<li>افتح الرابط في Safari</li>
+<li>اضغط زر المشاركة أسفل الشاشة</li>
+<li>اختر «إضافة إلى الشاشة الرئيسية»</li>
+</ol>
+</div>
+<div class="lift reveal" style="flex: 1 1 360px; min-width: 0; background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">أندرويد (Chrome)</h3>
+<ol style="margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.7; color: #3d2b2e">
+<li>افتح الرابط في Chrome</li>
+<li>اضغط القائمة (⋮) أعلى الشاشة</li>
+<li>اختر «إضافة إلى الشاشة الرئيسية»</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 112px 24px">
+<div class="reveal" style="max-width: 960px; margin: 0 auto; background: #4a1820; color: #f7f1ea; border-radius: 28px; padding: 64px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px">
+<p style="margin: 0; color: #c9a35a; font-size: 15px">«الدال على الخير كفاعله»</p>
+<h2 style="margin: 0; font-family: Amiri, serif; font-size: 44px; line-height: 1.3">شاركها مع أهلك وأحبابك</h2>
+<p style="margin: 0; max-width: 480px; font-size: 17px; line-height: 1.8; color: #e9dcd0">كل من يسبّح فيها، يمكن يكون لك أجره.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a class="btn" href="https://wa.me/?text=https%3A%2F%2Famjaad-er.github.io%2Fmisbaha%2F" target="_blank" rel="noopener" style="color: #4a1820; background: #c9a35a; padding: 14px 32px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px">شارك في واتساب</a>
+<a class="btn" href="https://t.me/share/url?url=https%3A%2F%2Famjaad-er.github.io%2Fmisbaha%2F" target="_blank" rel="noopener" style="color: #f7f1ea; border: 1px solid #c9a35a; padding: 13px 32px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 16px">شارك في تيليجرام</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 24px 112px">
+<div class="reveal" style="max-width: 720px; margin: 0 auto; background: #fffdfa; border: 1px solid #e6d8c8; border-radius: 24px; padding: 48px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<h2 style="margin: 0; font-family: Amiri, serif; font-size: 38px; line-height: 1.3">عندك اقتراح؟</h2>
+<p style="margin: 0; max-width: 480px; font-size: 17px; line-height: 1.8; color: #5c4a4d">يسعدني أسمع رأيك. فكرة تضيفها، ذكر تبيه موجود، أو ملاحظة تحسّن المسبحة، أرسلها لي على حسابي في X.</p>
+<a class="btn" href="https://x.com/amjaader" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; color: #fffdfa; background: #8e3b46; padding: 14px 28px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px; min-height: 44px; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fffdfa" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>أرسل اقتراحك على X</a>
+<p style="margin: 0; font-size: 15px; color: #8e3b46" dir="ltr">@amjaader</p>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #e6d8c8; padding: 32px 24px; text-align: center; font-size: 14px; color: #6b585b">
+<p style="margin: 0">مسبحة · لا تنسونا من صالح دعائكم · <a href="https://x.com/amjaader" target="_blank" rel="noopener">تابعني على X</a></p>
+</footer>
+</div>
+</body>
 </html>
