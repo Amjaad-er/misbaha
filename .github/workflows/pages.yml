@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
-# Manual deploy only until the owner approves docs/adhkar-review.md.
-# After approval, add back:  push: { branches: [main] }
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
