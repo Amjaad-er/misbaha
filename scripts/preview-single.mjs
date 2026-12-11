@@ -2,7 +2,8 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 const a = readdirSync('dist/assets');
 const js = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.js')), 'utf8').replace(/<\/script/gi, '<\/script');
-const css = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.css')), 'utf8');
+// Fonts are inlined as data URIs so the single file still shows Tajawal.
+const css = readFileSync('dist/assets/' + a.find((f) => f.endsWith('.css')), 'utf8').replace(/url\(\.\/([^)]+\.woff2)\)/g, (_, n) => 'url(data:font/woff2;base64,' + readFileSync('dist/assets/' + n).toString('base64') + ')');
 const icon = 'data:image/svg+xml;base64,' + readFileSync('public/icon.svg').toString('base64');
 const html = `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -10,8 +11,8 @@ const html = `<!doctype html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>مسبحة</title>
-<meta name="claude:search" content="مسبحة إلكترونية وأذكار بالعربي: عداد تسبيح كبير تضغط عليه أو يعد تلقائياً، مع دورات وإحصائيات وأذكار الصباح والمساء وبعد الصلاة والنوم. تصميم هادي بلون أخضر وكريمي." />
-<meta name="theme-color" content="#2f6f5e" />
+<meta name="claude:search" content="مسبحة إلكترونية وأذكار بالعربي: عداد تسبيح كبير تضغط عليه أو يعد تلقائياً، مع دورات وإحصائيات وأذكار الصباح والمساء وبعد الصلاة والنوم. تصميم هادي بلون عنّابي وترابي وخط تجوّل." />
+<meta name="theme-color" content="#8e3b46" />
 <link rel="icon" href="${icon}" />
 <style>${css}</style>
 </head>

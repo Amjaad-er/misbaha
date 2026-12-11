@@ -1,3 +1,5 @@
+import '@fontsource/tajawal/400.css';
+import '@fontsource/tajawal/700.css';
 import './styles.css';
 import { createAppStore } from './storage/appStore';
 import { load } from './storage/store';
