@@ -284,3 +284,7 @@ button { cursor: pointer; }
 .zikr-note p { margin: 6px 0 0; font-size: 0.9em; color: var(--muted); line-height: 1.8; }
 .done-msg { text-align: center; font-size: 1.2em; color: var(--accent); }
 .auto-buttons.gap { gap: 10px; }
+
+/* Keep the scrollbar on the right (away from the left screen edge, where taps open zoom/chat in some viewers). */
+.main { direction: ltr; }
+.main > * { direction: rtl; }

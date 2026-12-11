@@ -5,7 +5,7 @@ import { ADHKAR } from '../src/data/adhkar.ts';
 const data = JSON.stringify(ADHKAR.map((s) => ({ id: s.id, title: s.title, items: s.items.map((i) => ({ id: i.id, text: i.text, repeat: i.repeat, note: i.note ?? '' })) }))).replace(/</g, '\\u003c');
 
 const html = `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="ltr"><!-- ltr root keeps the page scrollbar on the right, away from the left screen edge -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +53,7 @@ textarea{display:none;width:100%;margin-top:10px;font:inherit;font-size:16px;bac
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" dir="rtl">
 <header>
   <h1>مراجعة نصوص الأذكار</h1>
   <p class="sub">اضغط «صحيح» إذا الذكر وعدده سليمين، أو «فيه خطأ» واكتب التصحيح. إجاباتك تنحفظ تلقائياً.</p>
